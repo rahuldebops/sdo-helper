@@ -33,5 +33,3 @@ Thumbs.db
 .env
 .env.local
 
-# Sample data (ignore if not essential for production)
-offerings_sample.json

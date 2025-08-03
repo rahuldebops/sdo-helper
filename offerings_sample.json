@@ -1,0 +1,179 @@
+{
+    "005073346000": {
+        "offerings": {
+            "005073346002": {
+                "NAME": "KAMALI BHANDARI",
+                "SWAST": 3,
+                "ISTAV": 60,
+                "ACHAR": 1,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 2,
+                "ANAND": 2,
+                "SRIMN": 27
+            },
+            "005073346003": {
+                "NAME": "AMAL BHANDARI",
+                "ISTAV": 90,
+                "ACHAR": 1,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 2,
+                "ANAND": 1
+            },
+            "005073346004": {
+                "NAME": "BIMOLI BHANDARI",
+                "ISTAV": 30,
+                "ACHAR": 1,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 2,
+                "ANAND": 1
+            },
+            "005073346000": {
+                "NAME": "BIMOL BHANDARI",
+                "SWAST": 3,
+                "ISTAV": 60,
+                "ACHAR": 1,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 2,
+                "ANAND": 2,
+                "SRIMN": 27
+            }
+        },
+        "fc": "005073346000",
+        "pswd": "ABCD#456"
+    },
+    "010327964200": {
+        "offerings": {
+            "010327964202": {
+                "NAME": "SRABONTI MAHISH",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 113
+            },
+            "010327964203": {
+                "NAME": "SRABON MAHISH",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 1
+            },
+            "010327964200": {
+                "NAME": "PARITOSH MAHISH",
+                "ISTAV": 60,
+                "DAKSH": 1,
+                "SANGA": 1,
+                "RITWI": 1,
+                "PRONA": 1893
+            }
+        },
+        "fc": "010327964200",
+        "pswd": "ABCD#456"
+    },
+    "010616803500": {
+        "offerings": {
+            "010616803502": {
+                "NAME": "SUVENDU BERA",
+                "ISTAV": 30,
+                "DAKSH": 0.5,
+                "SANGA": 0.5,
+                "RITWI": 1,
+                "PRONA": 0.5,
+                "ANAND": 0.5
+            },
+            "010616803503": {
+                "NAME": "KAMALA BERA",
+                "ISTAV": 30,
+                "DAKSH": 0.5,
+                "SANGA": 0.5,
+                "RITWI": 1,
+                "PRONA": 0.5,
+                "ANAND": 1
+            },
+            "010616803500": {
+                "NAME": "CHANDRA BERA",
+                "ISTAV": 30,
+                "DAKSH": 0.5,
+                "SANGA": 0.5,
+                "RITWI": 1,
+                "PRONA": 0.5,
+                "ANAND": 1
+            }
+        }
+    },
+    "010202778000": {
+        "offerings": {
+            "010202778002": {
+                "NAME": "SHYAMOLI GHOSH",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 0.5,
+                "ANAND": 0.5
+            },
+            "010202778000": {
+                "NAME": "KISHORE KUMAR GHOSH",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 1,
+                "ANAND": 1
+            },
+            "014180475727": {
+                "NAME": "RAJDEEP GHOSH",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 0.5,
+                "ANAND": 0.5
+            }
+        },
+        "fc": "010202778000"
+    },
+    "014180507592": {
+        "offerings": {
+            "014180507592": {
+                "NAME": "DUSMANTA  SARKAR",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 1,
+                "ANAND": 1,
+                "SRIMN": 1
+            },
+            "014180507593": {
+                "NAME": "SADHANA SARKAR",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 1,
+                "ANAND": 1,
+                "SRIMN": 1
+            }
+        },
+        "fc": "014180507592"
+    },
+    "014180622401": {
+        "offerings": {
+            "014180622401": {
+                "NAME": "BIJOY THAKUR",
+                "ISTAV": 30,
+                "DAKSH": 1,
+                "RITWI": 1,
+                "PRONA": 1,
+                "ANAND": 1,
+                "SRIMN": 1
+            }
+        },
+        "fc": "014180622401"
+    }
+}
