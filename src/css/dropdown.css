@@ -1,0 +1,46 @@
+/* Style the container */
+.form-group {
+    margin-top: 15px;
+    position: relative;
+  }
+  
+  /* Style the search input */
+  .search-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 2px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Style the dropdown */
+  .dropdown-list {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    background-color: #fff;
+    overflow-y: auto;
+    width: 100%;
+    max-height: 150px;
+    box-sizing: border-box;
+  }
+  
+  /* Add hover and focus styles for dropdown */
+  .dropdown-list option {
+    padding: 8px;
+    font-size: 14px;
+  }
+  
+  .dropdown-list option:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .dropdown-list:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+  

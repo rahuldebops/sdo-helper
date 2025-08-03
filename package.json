@@ -1,0 +1,11 @@
+{
+    "name": "sdo-helper",
+    "scripts": {
+        "build:chrome": "node build.chrome.js",
+        "build:firefox": "node build.firefox.js"
+    },
+    "dependencies": {
+        "archiver": "^7.0.1",
+        "fs-extra": "^11.3.0"
+    }
+}

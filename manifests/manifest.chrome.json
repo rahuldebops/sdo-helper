@@ -1,0 +1,62 @@
+{
+    "name" : "SDO Helper",
+    "description" : "The Satsang Devotional Offerings Helper is an intelligent system designed to streamline the process of recording devotional offerings. It maintains a cached record of the last offering made by each devotee, categorized under a unique family code.",
+    "author" : "Rahul Deb Bhandari",
+    "version" : "1.0.0",
+    "manifest_version" : 3,
+    "browser_specific_settings": {
+      "gecko": {
+          "id": "sdohelper99@rdb.dev"
+        }
+    },
+    "action": {
+      "default_popup": "popup.html",
+      "default_icon": {
+        "48": "icons/icon-48.png",
+        "96": "icons/icon-96.png"
+      }
+    },
+    "content_scripts": [
+      {
+        "run_at": "document_end",
+        "matches": ["https://www.satsangphilanthropy.com/"],
+        "js": [
+            "js/constant.js",
+            "js/loginpage_cs.js"         
+          ],
+        "css": [ "css/dropdown.css" ]
+      },
+      {
+        "run_at": "document_end",
+        "matches": ["https://www.satsangphilanthropy.com/home?op=donation"],
+        "js": [
+          "js/constant.js",
+          "js/donation_cs.js"
+        ]
+      }
+    ],
+    "background": {
+      "scripts": [
+        "js/constant.js",
+        "js/background.js"
+      ]
+    },
+    "options_ui": {
+      "page": "./options/options.html",
+      "open_in_tab" : true
+    },
+
+    "icons": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    },
+
+    "permissions": [
+      "activeTab",
+      "storage",
+      "tabs"
+    ],
+    "host_permissions": [
+      "https://www.satsangphilanthropy.com/*"
+    ]
+}
