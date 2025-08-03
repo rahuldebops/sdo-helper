@@ -22,5 +22,6 @@ class Selector {
     Abbreviations 
     cs -> Content Scripts
     fc -> family code
+    pswd -> password
 */
 
