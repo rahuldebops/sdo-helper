@@ -1,0 +1,84 @@
+{
+    "config": {
+        "pg": "paytm",
+        "auto_receipt_download": false,
+        "auto_receipt_sent": false
+    },
+    "data": {
+        "010202778000": {
+            "offerings": {
+                "010202778002": {
+                    "NAME": "SHYAMOLI GHOSH",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 0.5,
+                    "ANAND": 0.5
+                },
+                "010202778000": {
+                    "NAME": "KISHORE KUMAR GHOSH",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 1,
+                    "ANAND": 1
+                },
+                "014180475727": {
+                    "NAME": "RAJDEEP GHOSH",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 0.5,
+                    "ANAND": 0.5
+                }
+            },
+            "fc": "010202778000",
+            "pswd": "ABCD#456",
+            "contactno": "9765432109",
+            "wpno": "9765432109"
+        },
+        "014180507592": {
+            "offerings": {
+                "014180507592": {
+                    "NAME": "DUSMANTA  SARKAR",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 1,
+                    "ANAND": 1,
+                    "SRIMN": 1
+                },
+                "014180507593": {
+                    "NAME": "SADHANA SARKAR",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 1,
+                    "ANAND": 1,
+                    "SRIMN": 1
+                }
+            },
+            "fc": "014180507592",
+            "pswd": "ABCD#456",
+            "contactno": "7890123456",
+            "wpno": "7890123456"
+        },
+        "014180622401": {
+            "offerings": {
+                "014180622401": {
+                    "NAME": "BIJOY THAKUR",
+                    "ISTAV": 30,
+                    "DAKSH": 1,
+                    "RITWI": 1,
+                    "PRONA": 1,
+                    "ANAND": 1,
+                    "SRIMN": 1
+                }
+            },
+            "fc": "014180622401",
+            "pswd": "ABCD#456",
+            "contactno": "9012345678",
+            "wpno": "9012345678"
+        }
+    }
+}

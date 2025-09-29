@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options Page</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        
+        <div class="top-bar">
+            
+            <div class="search-container">
+                <input type="file" id="fileInput" class="custom-file-input" />
+                <input type="text" id="searchInput" placeholder="Search by name or family code">
+                <div class="search-options">
+                    <label>
+                        <input type="radio" name="searchBy" value="name" checked> Name                        
+                    </label>
+                    <label>
+                        <input type="radio" name="searchBy" value="fc"> Family Code
+                    </label>
+                </div>
+                <button class="button" id="searchButton">Save Offering Details</button>
+                <button class="button" id="downloadButton">Download as JSON</button>
+            </div>
+        </div>
+        <div class="table-container">
+            <table id="offerings-table">
+                <thead>
+                    <tr>
+                        <th>FAMILY CODE</th>
+                        <th>MEMBER CODE</th>
+                        <th>NAME</th>
+                        <th>SWAST</th>
+                        <th>ISTAV</th>
+                        <th>ACHAR</th>
+                        <th>DAKSH</th>
+                        <th>SANGA</th>
+                        <th>RITWI</th>
+                        <th>PRONA</th>
+                        <th>ANAND</th>
+                        <th>SRIMN</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data rows will be injected here -->
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination" class="pagination-container">
+            <!-- Pagination controls will be injected here -->
+        </div>
+    </div>
+    <script src="../js/constant.js"></script>
+    <script src="options.js"></script>   
+</body>
+</html>

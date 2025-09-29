@@ -3,58 +3,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Options Page</title>
+    <!-- Updated title to match new heading -->
+    <title>SDO Helper Configuration</title>
     <link rel="stylesheet" href="options.css">
 </head>
 <body>
     <div class="container">
-        
-        <div class="top-bar">
-            
-            <div class="search-container">
-                <input type="file" id="fileInput" class="custom-file-input" />
-                <input type="text" id="searchInput" placeholder="Search by name or family code">
-                <div class="search-options">
-                    <label>
-                        <input type="radio" name="searchBy" value="name" checked> Name                        
-                    </label>
-                    <label>
-                        <input type="radio" name="searchBy" value="fc"> Family Code
-                    </label>
+        <header class="header">
+            <!-- Changed heading from "Extension Options" to "SDO Helper Configuration" -->
+            <h1>SDO Helper Configuration</h1>
+            <!-- Added Import button below header as a small button -->
+            <div class="header-actions">
+                <input type="file" id="file-input" accept=".json" style="display: none;">
+                <button id="import-btn" class="btn btn-secondary btn-small">📁 Import</button>
+                <button id="download-btn" class="btn btn-success btn-small">💾 Export</button>
+            </div>
+        </header>
+
+        <!-- Reorganized config section with all items in same row -->
+        <section class="config-section">
+            <div class="config-row">
+                <div class="config-item">
+                    <label for="pg-select">Payment Gateway:</label>
+                    <select id="pg-select">
+                        <option value="billdesk">BillDesk</option>
+                        <option value="paytm">Paytm</option>
+                    </select>
                 </div>
-                <button class="button" id="searchButton">Save Offering Details</button>
-                <button class="button" id="downloadButton">Download as JSON</button>
+                <!-- Changed checkboxes to dropdowns for Auto Receipt options -->
+                <div class="config-item">
+                    <label for="auto-download">Auto Receipt Download:</label>
+                    <select id="auto-download">
+                        <option value="true">Enable</option>
+                        <option value="false">Disable</option>
+                    </select>
+                </div>
+                <div class="config-item">
+                    <label for="auto-sent">Auto Receipt Sent:</label>
+                    <select id="auto-sent">
+                        <option value="true">Enable</option>
+                        <option value="false">Disable</option>
+                    </select>
+                </div>
+                <div class="config-item">
+                    <button id="save-config" class="btn btn-primary">Save</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Display Section -->
+        <section class="data-display">
+            <div class="data-header">
+                <h2>Family Data</h2>
+            </div>
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search by name or family code..." class="search-large">
+                <button id="search-reset" class="btn btn-warning btn-small">🔄 Reset</button>
+            </div>
+            <div id="data-container">
+                <!-- Data will be populated here -->
+            </div>
+            <div class="pagination">
+                <!-- Added emoji icons to pagination buttons -->
+                <button id="prev-page" class="btn btn-secondary btn-small">⬅️ Previous</button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-page" class="btn btn-secondary btn-small">Next ➡️</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Member Modal -->
+    <div id="member-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Member</h3>
+                <span class="close" id="close-member-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="member-form">
+                    <input type="hidden" id="member-family-code">
+                    <input type="hidden" id="member-code">
+                    
+                    <div class="form-group">
+                        <label for="member-name">Name:</label>
+                        <input type="text" id="member-name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="member-swast">SWAST:</label>
+                            <input type="number" id="member-swast" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="member-istav">ISTAV:</label>
+                            <input type="number" id="member-istav" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="member-achar">ACHAR:</label>
+                            <input type="number" id="member-achar" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="member-daksh">DAKSH:</label>
+                            <input type="number" id="member-daksh" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="member-sanga">SANGA:</label>
+                            <input type="number" id="member-sanga" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="member-ritwi">RITWI:</label>
+                            <input type="number" id="member-ritwi" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="member-prona">PRONA:</label>
+                            <input type="number" id="member-prona" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="member-anand">ANAND:</label>
+                            <input type="number" id="member-anand" step="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="member-srimn">SRIMN:</label>
+                        <input type="number" id="member-srimn" step="0.1">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-member">❌ Cancel</button>
+                <!-- Added save icon to save button -->
+                <button type="submit" form="member-form" class="btn btn-primary">💾 Save Changes</button>
             </div>
         </div>
-        <div class="table-container">
-            <table id="offerings-table">
-                <thead>
-                    <tr>
-                        <th>FAMILY CODE</th>
-                        <th>MEMBER CODE</th>
-                        <th>NAME</th>
-                        <th>SWAST</th>
-                        <th>ISTAV</th>
-                        <th>ACHAR</th>
-                        <th>DAKSH</th>
-                        <th>SANGA</th>
-                        <th>RITWI</th>
-                        <th>PRONA</th>
-                        <th>ANAND</th>
-                        <th>SRIMN</th>
-                        <th>ACTION</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Data rows will be injected here -->
-                </tbody>
-            </table>
-        </div>
-        <div id="pagination" class="pagination-container">
-            <!-- Pagination controls will be injected here -->
+    </div>
+
+    <!-- Edit Family Modal -->
+    <div id="family-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Family Details</h3>
+                <span class="close" id="close-family-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="family-form">
+                    <input type="hidden" id="family-code">
+                    
+                    <div class="form-group">
+                        <label for="family-password">Password:</label>
+                        <input type="text" id="family-password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="family-contact">Contact Number:</label>
+                        <input type="tel" id="family-contact" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="family-whatsapp">WhatsApp Number:</label>
+                        <input type="tel" id="family-whatsapp" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-family">❌ Cancel</button>
+                <!-- Added save icon to save button -->
+                <button type="submit" form="family-form" class="btn btn-primary">💾 Save Changes</button>
+            </div>
         </div>
     </div>
-    <script src="../js/constant.js"></script>
-    <script src="options.js"></script>   
+
+    <!-- Added captcha modal for secure operations -->
+    <div id="captcha-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Security Verification</h3>
+                <span class="close" id="close-captcha-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Please solve this simple math problem to continue:</p>
+                <div class="captcha-container">
+                    <span id="captcha-question"></span>
+                    <input type="text" id="captcha-answer" placeholder="Enter answer" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-captcha">Cancel</button>
+                <button type="button" class="btn btn-primary" id="verify-captcha">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <span class="close" id="close-confirm-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-confirm">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirm-action">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Merge Conflict Modal -->
+    <div id="merge-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3>Merge Conflicts Detected</h3>
+                <span class="close" id="close-merge-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>The following families already exist. Choose which data to keep for each conflict:</p>
+                <div id="merge-conflicts"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-merge">Cancel</button>
+                <button type="button" class="btn btn-primary" id="apply-merge">Apply Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
 </body>
 </html>
