@@ -2,7 +2,7 @@
     "name" : "SDO Helper",
     "description" : "The Satsang Devotional Offerings Helper is an intelligent system designed to streamline the process of recording devotional offerings. It maintains a cached record of the last offering made by each devotee, categorized under a unique family code.",
     "author" : "Rahul Deb Bhandari",
-    "version" : "1.0.0",
+    "version" : "1.1.0",
     "manifest_version" : 3,
     "browser_specific_settings": {
       "gecko": {
@@ -20,9 +20,9 @@
       {
         "run_at": "document_end",
         "matches": ["https://www.satsangphilanthropy.com/"],
-        "js": [
-            "js/common.js",
+        "js": [            
             "js/constant.js",
+            "js/common.js",
             "js/loginpage_cs.js"         
           ],
         "css": [ "css/dropdown.css" ]
@@ -32,6 +32,7 @@
         "matches": ["https://www.satsangphilanthropy.com/home?op=donation"],
         "js": [
           "js/constant.js",
+          "js/common.js",
           "js/donation_cs.js"
         ]
       }
@@ -39,6 +40,7 @@
     "background": {
       "scripts": [
         "js/constant.js",
+        "js/common.js",
         "js/background.js"
       ]
     },

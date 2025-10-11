@@ -1,7 +1,6 @@
 // Constants
 const Constants = {
-  OFFERINGS_DETAILS_KEY: "offerings_details",
-  CONFIG_KEY: "extension_config",
+  OFFERINGS_DETAILS_KEY: "OfferingDetails",
 }
 
 // Global variables
@@ -164,18 +163,22 @@ function verifyCaptcha() {
 
 // Configuration functions
 function loadConfiguration() {
-  const config = JSON.parse(localStorage.getItem(Constants.CONFIG_KEY) || "{}")
+  const data = JSON.parse(localStorage.getItem(Constants.OFFERINGS_DETAILS_KEY) || "{}")
+  const config = (data && data.config) ? data.config : {}
+  currentData = data || { config: {}, data: {} }
 
   document.getElementById("pg-select").value = config.pg || "billdesk"
   document.getElementById("auto-download").value = config.auto_receipt_download ? "true" : "false"
   document.getElementById("auto-sent").value = config.auto_receipt_sent ? "true" : "false"
+  document.getElementById("auto-accept").value = config.auto_accept ? "true" : "false"
 }
 
 function saveConfiguration() {
   const config = {
     pg: document.getElementById("pg-select").value,
+    auto_accept: document.getElementById("auto-accept").value === "true",
     auto_receipt_download: document.getElementById("auto-download").value === "true",
-    auto_receipt_sent: document.getElementById("auto-sent").value === "true",
+    auto_receipt_sent: document.getElementById("auto-sent").value === "true",  
   }
 
   // Update currentData.config so it gets included in downloads
@@ -183,28 +186,31 @@ function saveConfiguration() {
     currentData.config = {}
   }
   currentData.config = config
-
-  localStorage.setItem(Constants.CONFIG_KEY, JSON.stringify(config))
   saveDataToStorage() // Also save to main data storage
   showToast("Configuration saved successfully!", "success")
 }
 
 // Data loading and management
 function loadData() {
-  const data = localStorage.getItem(Constants.OFFERINGS_DETAILS_KEY)
-  if (data) {
+  const stored = localStorage.getItem(Constants.OFFERINGS_DETAILS_KEY)
+  if (stored) {
     try {
-      currentData = JSON.parse(data)
-      updateDataDisplay()
-    } catch (e) {
-      console.error("Error parsing stored data:", e)
+      currentData = JSON.parse(stored)
+    } catch {
       currentData = { config: {}, data: {} }
-      updateDataDisplay()
     }
   } else {
     currentData = { config: {}, data: {} }
-    updateDataDisplay()
   }
+
+  // Load UI config settings from currentData.config
+  const config = currentData.config || {}
+  document.getElementById("pg-select").value = config.pg || "billdesk"
+  document.getElementById("auto-download").value = config.auto_receipt_download ? "true" : "false"
+  document.getElementById("auto-sent").value = config.auto_receipt_sent ? "true" : "false"
+  document.getElementById("auto-accept").value = config.auto_accept ? "true" : "false"
+
+  updateDataDisplay()
 }
 
 function updateDataDisplay() {
@@ -275,7 +281,7 @@ function createFamilyCard(familyCode, family) {
             <div class="family-header">
                 <div class="family-info">
                     <h3>Family Code: ${familyCode}</h3>
-                    <p>Contact: ${family.contactno || "N/A"} | WhatsApp: ${family.wpno || "N/A"}</p>
+                    <p>Contact: ${family.contactno || "N/A"} | WhatsApp: ${family.wpno || "N/A"} | Password: ${family.pswd || "N/A"}</p>
                 </div>
                 <div class="family-actions">
                     <button class="btn btn-small btn-secondary edit-family" data-family="${familyCode}">✏️ Edit</button>
@@ -678,6 +684,7 @@ function updatePagination() {
 // Utility functions
 function saveDataToStorage() {
   localStorage.setItem(Constants.OFFERINGS_DETAILS_KEY, JSON.stringify(currentData))
+  browser.runtime.reload();
 }
 
 function confirmAction(message, callback) {

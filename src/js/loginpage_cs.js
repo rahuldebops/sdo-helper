@@ -23,8 +23,6 @@
                   })
               );
           });
-      } else {
-          console.warn("Login form not found:", Selector.login_form);
       }
 
       // Step 3: Set up dropdown
@@ -37,7 +35,6 @@ async function SetDropdown() {
     const options = await GetFamilyCredentials();
 
     if (!options || options.length === 0) {
-      console.warn("Dropdown options are empty. Skipping render.");
       return;
     }
 

@@ -1,17 +1,16 @@
 // Global in-memory cache for family data
-let cachedFamilyOfferingsData = null;
-let cachedFamilyCredentials = null;
+let appData = null;
 
 
 // Function to load data from localStorage to cache (Promise-based)
-function loadFamilyOfferingsData() {
+function loadAppData() {
     return new Promise((resolve, reject) => {
         try {
-            if (cachedFamilyOfferingsData === null) {
+            if (appData === null) {
                 const data = localStorage.getItem(Constants.OFFERINGS_DETAILS_KEY);
-                cachedFamilyOfferingsData = data ? JSON.parse(data) : {};
+                appData = data ? JSON.parse(data) : {};
             }
-            resolve(cachedFamilyOfferingsData);
+            resolve(appData);
         } catch (error) {
             reject(error);
         }
@@ -24,8 +23,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.type === 'GET_ALL_FAMILY_LOGIN_CREDENTIALS') {
 
         // Load data asynchronously
-        loadFamilyOfferingsData()
-            .then(familyData => {
+        loadAppData()
+            .then(data => {
+                var familyData = data.data;
                 const optionsList = [];
                 for (const familyCode in familyData) {
                     const family = familyData[familyCode];
@@ -33,10 +33,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
                     for (const memberCode in family.offerings) {
                         const member = family.offerings[memberCode];
-                        // const option = document.createElement("option");
-                        // option.text = `${familyCode} - ${member.NAME}`;
-                        // option.value = password;
-                        // option.dataset.familyCode = familyCode;
                         optionsList.push({
                             displayText: `${familyCode} - ${member.NAME}`,
                             password: password,
@@ -48,7 +44,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
             })
             .catch(error => {
-                console.error('Error loading family data:', error);
+                console.error('Error loading family login credentials data:', error);
                 sendResponse(null);
             });
 
@@ -58,13 +54,27 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const familyCode = message.familyCode;
 
         // Load data asynchronously
-        loadFamilyOfferingsData()
-            .then(familyData => {             
-                const familyDetails = familyData[familyCode];
+        loadAppData()
+            .then(data => {             
+                const familyDetails = data.data[familyCode];
                 sendResponse(familyDetails);
             })
             .catch(error => {
-                console.error('Error loading family data:', error);
+                console.error('Error loading family offerings data:', error);
+                sendResponse(null);
+            });
+
+        return true; // Return true to indicate async response
+    }
+    else if (message.type === 'GET_APP_CONFIG') {
+
+        // Load data asynchronously
+        loadAppData()
+            .then(data => {
+                sendResponse(data.config);
+            })
+            .catch(error => {
+                console.error('Error loading configuration data:', error);
                 sendResponse(null);
             });
 
@@ -74,10 +84,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const { familyCode, family_data } = message;
     
         // Load data and update offerings asynchronously
-        loadFamilyOfferingsData()
-            .then(() => {
-                cachedFamilyOfferingsData[familyCode] = family_data;
-                localStorage.setItem(Constants.OFFERINGS_DETAILS_KEY, JSON.stringify(cachedFamilyOfferingsData));
+        loadAppData()
+            .then(data => {
+                data.data[familyCode] = family_data;
+                localStorage.setItem(Constants.OFFERINGS_DETAILS_KEY, JSON.stringify(data));
             })
             .then(() => sendResponse({ success: true }))
             .catch(error => {

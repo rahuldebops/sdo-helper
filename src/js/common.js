@@ -14,3 +14,15 @@ function ShowAlert(message, type = 'info') {
     // Optionally, remove the alert after a few seconds
     setTimeout(() => alert.remove(), 5000);
   }
+
+  async function GetAppConfig() {
+    return new Promise((resolve, reject) => {
+        chrome.runtime.sendMessage({ type: 'GET_APP_CONFIG'}, (response) => {
+            if(!response){
+                ShowAlert(`APP CONFIG NOT FOUND`, 'danger')
+                resolve(null)
+            }
+            resolve(response);
+        });
+    });
+}

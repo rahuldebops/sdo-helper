@@ -1,8 +1,9 @@
 {
     "config": {
-        "pg": "paytm",
-        "auto_receipt_download": false,
-        "auto_receipt_sent": false
+        "pg": "billdesk",
+        "auto_accept": true,
+        "auto_receipt_download": true,
+        "auto_receipt_sent": false        
     },
     "data": {
         "010202778000": {

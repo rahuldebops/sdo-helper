@@ -27,7 +27,7 @@
                     <label for="pg-select">Payment Gateway:</label>
                     <select id="pg-select">
                         <option value="billdesk">BillDesk</option>
-                        <option value="paytm">Paytm</option>
+                        <option value="nttdata">NTT Data</option>
                     </select>
                 </div>
                 <!-- Changed checkboxes to dropdowns for Auto Receipt options -->
@@ -46,10 +46,18 @@
                     </select>
                 </div>
                 <div class="config-item">
+                    <label for="auto-accept">Auto Accept : all the terms and condition</label>
+                    <select id="auto-accept">
+                        <option value="true">Enable</option>
+                        <option value="false">Disable</option>
+                    </select>
+                </div>
+                <div class="config-item">
                     <button id="save-config" class="btn btn-primary">Save</button>
                 </div>
             </div>
         </section>
+        
 
         <!-- Data Display Section -->
         <section class="data-display">

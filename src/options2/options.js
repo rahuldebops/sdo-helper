@@ -93,9 +93,7 @@ const updateJsonData = (fc, mc) => {
                 }
             });
         } 
-    });
-    console.log(jsonData);
-    
+    });    
 };
 
 const search = () => {

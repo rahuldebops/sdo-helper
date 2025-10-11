@@ -7,14 +7,24 @@ window.addEventListener('load', async () => {
     var FAMILY_CODE = null;
     var NAME = null;
     var LOGGEDIN_DATA = null
+    var CONFIG = null;
     
-    document.getElementById(Selector.billdesk_radio_btn).checked = true; // Select : BillDesk    
-    document.getElementById(Selector.accept_chk_box).checked = true; // Check : I accept all the terms and condition
+    CONFIG = await GetAppConfig();
+    if(CONFIG){
+        if (CONFIG.pg === PaymentGateway.NTTDATA) {
+        document.getElementById(Selector.nttdata_radio_btn).checked = true;
+        } else if (CONFIG.pg === PaymentGateway.BILLDESK) {
+            document.getElementById(Selector.billdesk_radio_btn).checked = true;
+        }
+        if(CONFIG.auto_accept){
+            // Check : I accept all the terms and condition
+            document.getElementById(Selector.accept_chk_box).checked = true;
+        }
+    }  
+     
     NAME = document.querySelector(Selector.user_name).textContent; // Get user name
 
     document.querySelector('#transform').insertAdjacentHTML('beforeend', '<input type="button" id="captureButton" value="Save Data" class="btn btn-info">');
-
-    console.group('SDOH');
 
     // UPDATING USER CREDENTIALS
     LOGGEDIN_DATA = JSON.parse(sessionStorage.getItem(Constants.OFFERINGS_DETAILS_KEY));    
@@ -35,7 +45,6 @@ window.addEventListener('load', async () => {
         
         await SavePhilanthropyDatum(FAMILY_CODE, LOGGEDIN_DATA, EXISTING_FAMILY_DATA)
     });
-    console.groupEnd('SDOH');
 });
 
 async function SavePhilanthropyDatum(fc, loggedin_data, existing_family_data, ) {
@@ -49,10 +58,7 @@ async function SavePhilanthropyDatum(fc, loggedin_data, existing_family_data, ) 
     NEW_FAMILY_DATA = {
         offerings : capturedData || null,
         fc: fc
-    };        
-    console.log(NEW_FAMILY_DATA)
-    console.log(existing_family_data)
-
+    };
 
     if(loggedin_data && loggedin_data.fc === fc){
         NEW_FAMILY_DATA.pswd = loggedin_data?.pswd ?? ""
@@ -64,7 +70,6 @@ async function SavePhilanthropyDatum(fc, loggedin_data, existing_family_data, ) 
     if(existing_family_data && (CompareFamilyDetails(existing_family_data, NEW_FAMILY_DATA) == true)) return;
 
     //ADD OR UPDATE
-    console.info("UPDATING/ADDING DATA")
     await UpdateFamilyData(fc, NEW_FAMILY_DATA)
 }
 
@@ -81,6 +86,7 @@ async function GetFamilyData(fc) {
         });
     });
 }
+
 
 async function UpdateFamilyData(familyCode, family_data) { 
     return new Promise((resolve) => {        

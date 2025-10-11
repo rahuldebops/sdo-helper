@@ -1,8 +1,9 @@
 {
     "config": {
         "pg": "billdesk",
+        "auto_accept": true,
         "auto_receipt_download": true,
-        "auto_receipt_sent": false
+        "auto_receipt_sent": false        
     },
     "data": {
         "005073346000": {
